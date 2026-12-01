@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Chapter from '../components/Chapter.astro';
+import CvBlocks from '../components/CvBlocks.astro';
+import { education, experience } from '../data/cv';
 import type { ImageMetadata } from 'astro';
 import portrait from '../assets/self.jpeg';
 import ndLogo from '../assets/ND.png';
@@ -380,7 +382,7 @@ const chapters = [
   { id: 'news', num: 'II', title: 'News' },
   { id: 'research', num: 'III', title: 'Research' },
   { id: 'publications', num: 'IV', title: 'Publications' },
-  { id: 'cv', num: 'V', title: 'Curriculum Vitae' },
+  { id: 'cv', num: 'V', title: 'Experience' },
 ];
 
 const selectedCount = publications.filter((p) => p.selected).length;
@@ -453,41 +455,6 @@ const paletteData = publications.map((p) => ({
   bib: toBibtex(p),
 }));
 
-const awards = [
-  {
-    title: 'Provincial Third Prize, China Undergraduate Mathematical Contest in Modeling',
-    org: 'Chinese Society for Industrial and Applied Mathematics (CSIAM)',
-    date: 'Nov 2023',
-  },
-  {
-    title: 'Second-Class Scholarship (Top 10%)',
-    org: 'School of Cyber Science and Engineering, Sichuan University',
-    date: 'Sep 2023',
-  },
-];
-
-const service = [
-  {
-    role: 'Reviewer',
-    venue: 'International Conference on Learning Representations (ICLR 2027)',
-    date: '2027',
-  },
-  {
-    role: 'Reviewer',
-    venue: 'The ACM Web Conference (WWW 2027)',
-    date: '2027',
-  },
-  {
-    role: 'Reviewer',
-    venue: 'AAAI Conference on Artificial Intelligence (AAAI 2026)',
-    date: '2026',
-  },
-  {
-    role: 'Program Committee / Reviewer',
-    venue: 'NeurIPS 2025 Workshop on Socially Responsible and Trustworthy Foundation Models',
-    date: '2025',
-  },
-];
 ---
 
 <Layout title="Han Bao | Trustworthy AI and LLM Agents">
@@ -497,18 +464,14 @@ const service = [
       <div class="nav-links">
         {chapters.map((chapter) => (
           <a href={`#${chapter.id}`} class="nav-link">
-            {chapter.id === 'cv' ? (
-              <><span class="nav-label-long">Curriculum</span><span class="nav-label-short">CV</span></>
+            {chapter.id === 'publications' ? (
+              <><span class="nav-label-long">Publications</span><span class="nav-label-short">Papers</span></>
             ) : (
-              chapter.id === 'publications' ? (
-                <><span class="nav-label-long">Publications</span><span class="nav-label-short">Papers</span></>
-              ) : (
-                chapter.title
-              )
+              chapter.title
             )}
           </a>
         ))}
-        <a href="/cv.pdf" class="nav-link nav-link--pdf" target="_blank" rel="noopener">CV&nbsp;↗</a>
+        <a href="/cv/" class="nav-link nav-link--cv">CV</a>
       </div>
       <button type="button" class="search-btn" aria-label="Search the site" aria-haspopup="dialog" title="Search (⌘K or /)">
         <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
@@ -745,7 +708,7 @@ const service = [
                       {(() => {
                         const thumb = thumbFor(key);
                         const inner = thumb ? (
-                          <Image src={thumb} alt="" widths={[240, 480]} sizes="(max-width: 759px) 6rem, 10.5rem" format="webp" loading="lazy" />
+                          <Image src={thumb} alt="" widths={[320, 640]} sizes="(max-width: 759px) 7.5rem, 13.5rem" format="webp" loading="lazy" />
                         ) : (
                           <span class="pub-thumb-ph">
                             <span class="pub-thumb-ph-venue">{paper.venue.split(' ')[0]}</span>
@@ -809,90 +772,11 @@ const service = [
       </div>
     </Chapter>
 
-    <Chapter id="cv" num="V" title="Curriculum Vitae">
-      <div class="cv">
-        <section class="cv-block" id="education" aria-labelledby="education-title">
-          <h3 class="cv-label" id="education-title">Education</h3>
-          <ul class="cv-entries">
-            <li>
-              <p class="cv-line">
-                <span class="cv-heading"><strong>University of Notre Dame</strong></span>
-                <span class="cv-leader" aria-hidden="true"></span>
-                <span class="cv-date">Sep 2026 – Present</span>
-              </p>
-              <p class="cv-detail">
-                Ph.D. in Computer Science · Advisor:
-                <a href="https://engineering.nd.edu/faculty/yanfang-fanny-ye/" target="_blank" rel="noopener">Prof. Fanny Ye</a>
-              </p>
-            </li>
-            <li>
-              <p class="cv-line">
-                <span class="cv-heading"><strong>Sichuan University</strong></span>
-                <span class="cv-leader" aria-hidden="true"></span>
-                <span class="cv-date">Sep 2021 – Jun 2026</span>
-              </p>
-              <p class="cv-detail">B.Eng. in Cyber Science and Engineering</p>
-            </li>
-          </ul>
-        </section>
-
-        <section class="cv-block" id="experience" aria-labelledby="experience-title">
-          <h3 class="cv-label" id="experience-title">Research Experience</h3>
-          <ul class="cv-entries">
-            <li>
-              <p class="cv-line">
-                <span class="cv-heading"><strong>University of Notre Dame</strong>, Visiting Research Student</span>
-                <span class="cv-leader" aria-hidden="true"></span>
-                <span class="cv-date">Aug 2024 – Present</span>
-              </p>
-              <p class="cv-detail">
-                Advisor: <a href="https://sites.nd.edu/xiangliang-zhang/" target="_blank" rel="noopener">Prof. Xiangliang Zhang</a>
-                · Trustworthy Generative Models, LLM Alignment, Agent Evaluation
-              </p>
-            </li>
-            <li>
-              <p class="cv-line">
-                <span class="cv-heading"><strong>National University of Singapore</strong>, Summer Workshop Participant</span>
-                <span class="cv-leader" aria-hidden="true"></span>
-                <span class="cv-date">Jul 2024</span>
-              </p>
-              <p class="cv-detail">Advisor: Prof. Tianbai Ma · Cloud Computing, Network Traffic Analysis</p>
-            </li>
-          </ul>
-        </section>
-
-        <section class="cv-block" id="awards" aria-labelledby="awards-title">
-          <h3 class="cv-label" id="awards-title">Honors &amp; Awards</h3>
-          <ul class="cv-entries">
-            {awards.map((award) => (
-              <li>
-                <p class="cv-line">
-                  <span class="cv-heading">{award.title}</span>
-                  <span class="cv-leader" aria-hidden="true"></span>
-                  <span class="cv-date">{award.date}</span>
-                </p>
-                <p class="cv-detail">{award.org}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section class="cv-block" id="service" aria-labelledby="service-title">
-          <h3 class="cv-label" id="service-title">Academic Service</h3>
-          <ul class="cv-entries">
-            {service.map((item) => (
-              <li>
-                <p class="cv-line">
-                  <span class="cv-heading">{item.role}</span>
-                  <span class="cv-leader" aria-hidden="true"></span>
-                  <span class="cv-date">{item.date}</span>
-                </p>
-                <p class="cv-detail">{item.venue}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+    <Chapter id="cv" num="V" title="Experience">
+      <CvBlocks blocks={[education, experience]} />
+      <p class="cv-more">
+        <a href="/cv/">Honors, academic service and the full CV <span aria-hidden="true">→</span></a>
+      </p>
     </Chapter>
   </main>
 
@@ -959,9 +843,7 @@ const service = [
   .work-venue,
   .pub-filter,
   .pub-link,
-  .pub-venue-short,
-  .cv-label,
-  .cv-date {
+  .pub-venue-short {
     font-variant-numeric: lining-nums;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -1052,7 +934,7 @@ const service = [
     border-bottom-color: var(--gold);
   }
 
-  .nav-link--pdf {
+  .nav-link--cv {
     color: var(--ink);
   }
 
@@ -1661,8 +1543,8 @@ const service = [
 
   .pub {
     display: grid;
-    grid-template-columns: 10.5rem minmax(0, 1fr);
-    column-gap: 1.6rem;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    column-gap: 1.75rem;
     align-items: start;
     padding: 1.35rem 0;
     line-height: 1.45;
@@ -1897,65 +1779,25 @@ const service = [
     color: var(--gold-text);
   }
 
-  /* ===========================
-     V. CURRICULUM VITAE
-  =========================== */
-  .cv {
-    display: flex;
-    flex-direction: column;
-    gap: 1.9rem;
-    max-width: 46rem;
+  /* Link from the Experience section to the full CV page */
+  .cv-more {
+    margin-top: 1.9rem;
+    font-size: 0.98rem;
   }
 
-  .cv-block {
-    scroll-margin-top: 4rem;
+  .cv-more a {
+    font-weight: 500;
+    text-decoration-color: rgba(var(--gold-rgb), 0.55);
   }
 
-  .cv-label {
-    margin-bottom: 0.7rem;
-    color: var(--gold-text);
-    font-size: 0.68rem;
+  .cv-more a span {
+    display: inline-block;
+    margin-left: 0.2rem;
+    transition: transform 0.2s ease;
   }
 
-  .cv-entries {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .cv-line {
-    display: flex;
-    align-items: flex-end;
-    gap: 0.5rem;
-    line-height: 1.45;
-  }
-
-  .cv-heading strong {
-    font-weight: 600;
-  }
-
-  .cv-leader {
-    flex: 1 1 1.5rem;
-    min-width: 1.5rem;
-    margin-bottom: 0.4em;
-    border-bottom: 1.5px dotted var(--ink-3);
-    opacity: 0.6;
-  }
-
-  .cv-date {
-    flex: 0 0 auto;
-    color: var(--ink-3);
-    font-size: 0.66rem;
-    font-weight: 600;
-    line-height: 2;
-    white-space: nowrap;
-  }
-
-  .cv-detail {
-    margin-top: 0.1rem;
-    color: var(--ink-2);
-    font-size: 0.93rem;
+  .cv-more a:hover span {
+    transform: translateX(3px);
   }
 
   /* ===========================
@@ -2430,8 +2272,8 @@ const service = [
     }
 
     .pub {
-      grid-template-columns: 8.5rem minmax(0, 1fr);
-      column-gap: 1.25rem;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      column-gap: 1.4rem;
     }
 
     .areas {
@@ -2467,10 +2309,10 @@ const service = [
       gap: 1.1rem;
     }
 
-    .nav-link--pdf,
     .nav-num,
     .nav-label-long,
-    .nav-link[href='#about'] {
+    .nav-link[href='#about'],
+    .nav-link[href='#cv'] {
       display: none;
     }
 
@@ -2505,8 +2347,8 @@ const service = [
     }
 
     .pub {
-      grid-template-columns: 5.75rem minmax(0, 1fr);
-      column-gap: 0.9rem;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      column-gap: 0.95rem;
     }
 
     .pub-venue-full {
@@ -2588,19 +2430,6 @@ const service = [
     .dispatches li {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
-    }
-
-    .cv-line {
-      flex-wrap: wrap;
-      align-items: baseline;
-    }
-
-    .cv-leader {
-      display: none;
-    }
-
-    .cv-date::before {
-      content: '— ';
     }
 
     .research-thesis {
@@ -2885,6 +2714,7 @@ const service = [
   }));
 
   const actionItems: PaletteItem[] = [
+    { label: 'Open the full CV page', meta: 'honors · service', run: () => (location.href = '/cv/') },
     { label: 'Copy email address', meta: 'hbao@nd.edu', run: () => copy('hbao@nd.edu', 'Email address copied') },
     { label: 'Toggle dark mode', meta: 'theme', run: () => document.querySelector<HTMLButtonElement>('.theme-toggle')?.click() },
     { label: 'Show all publications', meta: 'filter', run: () => {

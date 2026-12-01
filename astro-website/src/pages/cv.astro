@@ -1,0 +1,186 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CvBlocks from '../components/CvBlocks.astro';
+import { education, experience, awards, service } from '../data/cv';
+
+const lastUpdated = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+---
+
+<Layout title="Han Bao | Curriculum Vitae">
+  <nav class="bar" aria-label="Page navigation">
+    <div class="wrap bar-inner">
+      <a href="/" class="bar-home"><span aria-hidden="true">←</span> Han Bao</a>
+      <div class="bar-actions">
+        <a href="/cv.pdf" class="bar-pdf" target="_blank" rel="noopener">Download PDF</a>
+        <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap page">
+    <header class="page-head">
+      <p class="page-kicker">Han Bao · University of Notre Dame</p>
+      <h1 class="page-title">Curriculum Vitae</h1>
+      <p class="page-lede">
+        Education, research experience, honors and academic service.
+        For publications, see the <a href="/#publications">homepage</a>.
+      </p>
+    </header>
+
+    <CvBlocks blocks={[education, experience, awards, service]} />
+  </main>
+
+  <footer class="wrap foot">
+    <p>
+      <a href="/">← Back to homepage</a>
+      <span aria-hidden="true">·</span>
+      <a href="/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:hbao@nd.edu">hbao@nd.edu</a>
+    </p>
+    <p class="foot-meta">Last revised {lastUpdated}.</p>
+  </footer>
+</Layout>
+
+<style>
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 3rem;
+  }
+
+  .bar-home {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .bar-home span {
+    display: inline-block;
+    margin-right: 0.3rem;
+    transition: transform 0.2s ease;
+  }
+
+  .bar-home:hover span {
+    transform: translateX(-3px);
+  }
+
+  .bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .bar-pdf {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--gold);
+    color: var(--gold-text);
+  }
+
+  .page {
+    padding-top: clamp(2.5rem, 7vw, 4.5rem);
+  }
+
+  .page-head {
+    max-width: 42rem;
+    margin-bottom: 3rem;
+  }
+
+  .page-kicker {
+    color: var(--gold-text);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .page-title {
+    margin-top: 0.5rem;
+    color: var(--accent);
+    font-size: clamp(2.2rem, 5vw, 3.1rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .page-lede {
+    margin-top: 1rem;
+    color: var(--ink-2);
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+
+  .foot {
+    margin-top: 4.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-3);
+    font-size: 0.88rem;
+  }
+
+  .foot p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.75rem;
+  }
+
+  .foot-meta {
+    margin-top: 0.4rem;
+  }
+
+  @media print {
+    .bar,
+    .foot {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+  document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+    const current = root.dataset.theme ?? (darkQuery.matches ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage unavailable; the choice lasts for this page view.
+    }
+  });
+</script>

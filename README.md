@@ -18,9 +18,15 @@ astro-website/
 ├── public/favicon.svg
 ├── src/
 │   ├── assets/              # Portrait and logos (optimized at build time)
-│   ├── components/Chapter.astro # Numbered section shell (§ I, § II …) with sticky rail
+│   ├── assets/papers/       # Publication figures, named <bibkey>.png
+│   ├── components/
+│   │   ├── Chapter.astro    # Section shell (title above content, reading progress)
+│   │   └── CvBlocks.astro   # CV lists shared by the homepage and /cv/
+│   ├── data/cv.ts           # Education, experience, honors and service entries
 │   ├── layouts/Layout.astro # <head>, SEO metadata, theme tokens (light/dark), page grid
-│   └── pages/index.astro    # Page content: publications, research areas, awards and service are data arrays at the top
+│   └── pages/
+│       ├── index.astro      # Homepage: publications and research areas are data arrays at the top
+│       └── cv.astro         # Full CV page (/cv/)
 └── astro.config.mjs
 ```
 
