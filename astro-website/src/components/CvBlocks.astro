@@ -1,0 +1,112 @@
+---
+import type { CvBlock } from '../data/cv';
+
+interface Props {
+  blocks: CvBlock[];
+}
+
+const { blocks } = Astro.props;
+---
+
+<div class="cv">
+  {blocks.map((block) => (
+    <section class="cv-block" id={block.id} aria-labelledby={`${block.id}-title`}>
+      <h3 class="cv-label" id={`${block.id}-title`}>{block.label}</h3>
+      <ul class="cv-entries">
+        {block.entries.map((entry) => (
+          <li>
+            <p class="cv-line">
+              <span class="cv-heading" set:html={entry.heading} />
+              <span class="cv-leader" aria-hidden="true"></span>
+              <span class="cv-date">{entry.date}</span>
+            </p>
+            {entry.detail && <p class="cv-detail" set:html={entry.detail} />}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .cv {
+    display: flex;
+    flex-direction: column;
+    gap: 1.9rem;
+    max-width: 46rem;
+  }
+
+  .cv-block {
+    scroll-margin-top: 4rem;
+  }
+
+  .cv-label,
+  .cv-date {
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cv-label {
+    margin-bottom: 0.7rem;
+    color: var(--gold-text);
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+
+  .cv-entries {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .cv-line {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    line-height: 1.45;
+  }
+
+  .cv-heading :global(strong) {
+    font-weight: 600;
+  }
+
+  .cv-leader {
+    flex: 1 1 1.5rem;
+    min-width: 1.5rem;
+    margin-bottom: 0.4em;
+    border-bottom: 1.5px dotted var(--ink-3);
+    opacity: 0.6;
+  }
+
+  .cv-date {
+    flex: 0 0 auto;
+    color: var(--ink-3);
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 2;
+    white-space: nowrap;
+  }
+
+  .cv-detail {
+    margin-top: 0.1rem;
+    color: var(--ink-2);
+    font-size: 0.93rem;
+  }
+
+  @media (max-width: 759px) {
+    .cv-line {
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+
+    .cv-leader {
+      display: none;
+    }
+
+    .cv-date::before {
+      content: '— ';
+    }
+  }
+</style>
