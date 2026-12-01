@@ -10,8 +10,8 @@ const { id, num, title } = Astro.props;
 
 <section class="wrap chapter" id={id} aria-labelledby={`${id}-title`}>
   <header class="chapter-head">
-    <span class="chapter-num" aria-hidden="true">{num}</span>
     <h2 class="chapter-title" id={`${id}-title`}>{title}</h2>
+    <span class="chapter-num" aria-hidden="true">{num}</span>
     <span class="chapter-progress" aria-hidden="true"><span class="chapter-progress-fill"></span></span>
   </header>
   <div class="chapter-body">
@@ -20,36 +20,33 @@ const { id, num, title } = Astro.props;
 </section>
 
 <style>
+  /* Section title sits above its content, so the content gets the full width */
   .chapter-head {
-    position: sticky;
-    top: 4.5rem;
-    align-self: start;
     display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .chapter-num {
-    font-size: 1.35rem;
-    line-height: 1;
-    color: var(--gold-text);
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
   }
 
   .chapter-title {
-    font-family: var(--font-serif);
-    font-size: 0.74rem;
+    font-family: var(--font-body);
+    font-size: 1.6rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--accent);
+  }
+
+  /* Kept for the search palette's section labels; not shown */
+  .chapter-num {
+    display: none;
   }
 
   /* Reading progress for this chapter: a short track that fills with gold as you read */
   .chapter-progress {
     display: block;
-    width: 4.5rem;
+    width: 3rem;
     height: 2px;
-    margin-top: 0.2rem;
     background: var(--rule);
     overflow: hidden;
   }
@@ -86,21 +83,11 @@ const { id, num, title } = Astro.props;
 
   @media (max-width: 759px) {
     .chapter-head {
-      position: static;
-      flex-direction: row;
-      align-items: baseline;
-      gap: 0.75rem;
-      padding-bottom: 0.5rem;
-      margin-bottom: 1.1rem;
-      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.25rem;
     }
 
-    .chapter-num {
-      font-size: 1.1rem;
-    }
-
-    .chapter-progress {
-      display: none;
+    .chapter-title {
+      font-size: 1.35rem;
     }
   }
 </style>
