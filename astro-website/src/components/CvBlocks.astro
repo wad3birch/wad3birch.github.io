@@ -95,6 +95,15 @@ const { blocks } = Astro.props;
     font-size: 0.93rem;
   }
 
+  .cv-detail :global(a) {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .cv-detail :global(a:hover) {
+    color: var(--gold-text);
+  }
+
   @media (max-width: 759px) {
     .cv-line {
       flex-wrap: wrap;

@@ -136,6 +136,11 @@ const lastUpdated = new Date().toLocaleDateString('en-US', { month: 'long', year
     line-height: 1.1;
   }
 
+  .page-lede a {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
   .page-lede {
     margin-top: 1rem;
     color: var(--ink-2);
@@ -172,13 +177,11 @@ const lastUpdated = new Date().toLocaleDateString('en-US', { month: 'long', year
 
 <script>
   const root = document.documentElement;
-  const darkQuery = matchMedia('(prefers-color-scheme: dark)');
   document.querySelector('.theme-toggle')?.addEventListener('click', () => {
-    const current = root.dataset.theme ?? (darkQuery.matches ? 'dark' : 'light');
-    const next = current === 'dark' ? 'light' : 'dark';
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try {
-      localStorage.setItem('theme', next);
+      localStorage.setItem('theme-choice', next);
     } catch {
       // Storage unavailable; the choice lasts for this page view.
     }
