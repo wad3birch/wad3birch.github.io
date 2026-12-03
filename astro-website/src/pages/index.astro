@@ -990,16 +990,6 @@ const paletteData = publications.map((p) => ({
     display: none;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .icon-sun {
-      display: block;
-    }
-
-    :global(:root:not([data-theme='light'])) .icon-moon {
-      display: none;
-    }
-  }
-
   /* ===========================
      HERO
   =========================== */
@@ -1162,6 +1152,20 @@ const paletteData = publications.map((p) => ({
 
   .prose p + p {
     margin-top: 1.1rem;
+  }
+
+  /* Links inside running text: dark blue instead of an underline */
+  .prose a,
+  .notice-text a,
+  .pub-legend a {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .prose a:hover,
+  .notice-text a:hover,
+  .pub-legend a:hover {
+    color: var(--gold-text);
   }
 
   .prose strong {
@@ -1800,8 +1804,8 @@ const paletteData = publications.map((p) => ({
   }
 
   .cv-more a {
+    color: var(--accent);
     font-weight: 500;
-    text-decoration-color: rgba(var(--gold-rgb), 0.55);
   }
 
   .cv-more a span {
@@ -2167,7 +2171,6 @@ const paletteData = publications.map((p) => ({
   .dispatches a {
     color: var(--gold-text);
     font-style: italic;
-    text-decoration-color: rgba(var(--gold-rgb), 0.35);
   }
 
   .dispatches a:hover {
@@ -2497,14 +2500,12 @@ const paletteData = publications.map((p) => ({
 <script>
   const root = document.documentElement;
 
-  // Theme toggle (respects system preference until the visitor chooses)
-  const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+  // Theme toggle: the page opens white; dark mode only when chosen here
   document.querySelector('.theme-toggle')?.addEventListener('click', () => {
-    const current = root.dataset.theme ?? (darkQuery.matches ? 'dark' : 'light');
-    const next = current === 'dark' ? 'light' : 'dark';
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try {
-      localStorage.setItem('theme', next);
+      localStorage.setItem('theme-choice', next);
     } catch {
       // Storage unavailable (private mode); the choice lasts for this page view.
     }

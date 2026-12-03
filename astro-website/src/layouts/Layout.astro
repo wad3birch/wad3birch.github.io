@@ -47,9 +47,8 @@ const personSchema = {
     <meta name="author" content="Han Bao" />
     <meta name="keywords" content="Han Bao, trustworthy AI, LLM agents, AI alignment, foundation model evaluation, University of Notre Dame" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12161d" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content="Research on reliable and aligned LLM agents, failure diagnosis, and trustworthy AI evaluation." />
     <meta property="og:type" content="profile" />
@@ -73,8 +72,8 @@ const personSchema = {
         var root = document.documentElement;
         root.classList.add('js');
         try {
-          var theme = localStorage.getItem('theme');
-          if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+          // White by default; dark only when the visitor turns it on with the toggle
+          if (localStorage.getItem('theme-choice') === 'dark') root.dataset.theme = 'dark';
         } catch (e) {}
       })();
     </script>
@@ -147,28 +146,6 @@ const personSchema = {
     --area-2: #72c3ab;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-      color-scheme: dark;
-      --paper: #12161d;
-      --paper-2: #1a2029;
-      --ink: #ece7db;
-      --ink-2: #c8c2b4;
-      --ink-3: #969083;
-      --rule: #343b47;
-      --rule-soft: #262c36;
-      --accent: #f1e7cd;
-      --gold: #d6a72b;
-      --gold-rgb: 214, 167, 43;
-      --gold-text: #e2b84c;
-      --link: #a3c1f2;
-      --live: #4cc27e;
-    --area-0: #86aeec;
-    --area-1: #e0b54a;
-    --area-2: #72c3ab;
-    }
-  }
-
   @media (max-width: 1099px) {
     :root {
       --rail: 6rem;
@@ -213,10 +190,11 @@ const personSchema = {
     border-radius: 2px;
   }
 
+  /* Links are not underlined at rest; the underline appears on hover */
   a {
     color: inherit;
     text-decoration-line: underline;
-    text-decoration-color: rgba(var(--gold-rgb), 0.55);
+    text-decoration-color: transparent;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
     transition: color 0.15s ease, text-decoration-color 0.15s ease;
